@@ -6,7 +6,15 @@ One standalone Windows PowerShell script for a maintenance pass on a personal Wi
 
 ## Run
 
-Download the repository with **Code > Download ZIP** and extract it. Inspect the script first. Use **64-bit Windows PowerShell 5.1** as Administrator in the extracted folder. If Windows blocks the download, review the file and use Properties > Unblock if you trust it. Respect managed execution policies.
+**Download the [ZIP](https://github.com/tom719co/FixWindowsEverything/archive/refs/heads/main.zip), extract all files and double-click Start.cmd.** Approve the Windows administrator prompt. Choose **A** for an audit, **R** for full repairs or **Q** to quit. Back up important data first.
+
+### If PowerShell says running scripts is disabled
+
+Use Start.cmd instead of opening the PS1 directly. From PowerShell in the extracted folder, enter `.\Start.cmd`. Keep both files together. Review both files before running.
+
+The launcher uses 64-bit Windows PowerShell with RemoteSigned for that process only. It checks the script's SHA-256 against the bundled version (LF or CRLF), then removes the Internet download mark from that script only, including in audit mode. It leaves permanent execution policy settings alone. Enforced Group Policy takes precedence. If blocked, check `Get-ExecutionPolicy -List` and consult your administrator. The checksum catches mismatched versions but cannot authenticate the launcher itself.
+
+### Direct commands for 64-bit Windows PowerShell 5.1 as Administrator
 
 For an audit, run the following. It writes local reports, checks component health and queries the update service. It does not request repairs, cleanup, malware scans or update installations.
 

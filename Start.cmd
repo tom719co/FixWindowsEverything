@@ -15,6 +15,7 @@ if errorlevel 11 goto failed
 if errorlevel 10 goto elevate
 if errorlevel 1 goto failed
 echo FixWindowsEverything
+echo Copyright (c) 2026 Tom Watt. All rights reserved.
 echo A = Audit only    R = Full repair    Q = Quit
 echo Repair can remove threats, delete temporary files and install updates and drivers.
 echo Back up important files and close applications before repair.
@@ -27,7 +28,7 @@ goto run
 :repair
 set "FWE_MODE=Repair"
 :run
-"%PS%" -NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command "$ErrorActionPreference='Stop'; if ((Get-ExecutionPolicy) -in 'Restricted','AllSigned') { throw 'Policy blocks unsigned scripts. Check Get-ExecutionPolicy -List with your administrator.' }; $p=$env:FWE_SCRIPT; $hash=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; if ($hash -notin '057f27d52c054d7f8b536d49362b1ad35b534d11552ba18cb6ebddff0ebd02da','4ddab35e3fe8ff3ab094dd475c31a7fba323d21f3b6f2f50cbd165fd672d4c85') { throw 'Script checksum mismatch. Extract a fresh copy of the entire repository ZIP.' }; Unblock-File -LiteralPath $p; & $p -Repair:($env:FWE_MODE -eq 'Repair'); exit $LASTEXITCODE"
+"%PS%" -NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command "$ErrorActionPreference='Stop'; if ((Get-ExecutionPolicy) -in 'Restricted','AllSigned') { throw 'Policy blocks unsigned scripts. Check Get-ExecutionPolicy -List with your administrator.' }; $p=$env:FWE_SCRIPT; $hash=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; if ($hash -notin '1f3997a2388fb7f8db7f5e4bad0f1331724c6ba01358b452d689c9d93b03cfab','86d013125061a61252f60f2b9a9a700d80b0b76816acdc1772f8473367f678b3') { throw 'Script checksum mismatch. Extract a fresh copy of the entire repository ZIP.' }; Unblock-File -LiteralPath $p; & $p -Repair:($env:FWE_MODE -eq 'Repair'); exit $LASTEXITCODE"
 set "result=%errorlevel%"
 echo Exit code %result%
 pause

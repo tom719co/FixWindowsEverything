@@ -1,5 +1,7 @@
 # FixWindowsEverything
 
+**Copyright © 2026 Tom Watt. All rights reserved.**
+
 One standalone Windows PowerShell script for a maintenance pass on a personal Windows 10 or 11 PC. Uses built-in Windows components. No module downloads, scheduled tasks or automatic restarts.
 
 **Preview build.** PowerShell parsing and simulated update selection have been tested. Live Windows repairs and update installation still need validation on a disposable Windows machine. No tool can detect every infection or fix failing hardware.

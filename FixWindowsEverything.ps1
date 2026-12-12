@@ -1,4 +1,5 @@
 #requires -Version 5.1
+# Copyright (c) 2026 Tom Watt. All rights reserved.
 <#
 .SYNOPSIS
 Audit Windows or run a local maintenance pass with -Repair.
@@ -202,6 +203,7 @@ $log = Join-Path $folder 'Run.log'
 $results = [Collections.Generic.List[object]]::new()
 $restart = $false
 $mode = if ($Repair) { 'Repair' } else { 'Audit' }
+Write-Host "FixWindowsEverything - Copyright $([char]169) 2026 Tom Watt. All rights reserved."
 Write-Result System INFO "$mode | $($os.Caption) $($os.Version) | Boot $($os.LastBootUpTime)"
 Write-Host "Reports: $folder"
 Invoke-Check Restart {

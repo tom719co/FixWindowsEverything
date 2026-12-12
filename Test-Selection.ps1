@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tom Watt. All rights reserved.
 # Offline regression tests. Only load the decision function from the parsed source.
 $ErrorActionPreference = 'Stop'
 $path = Join-Path $PSScriptRoot 'FixWindowsEverything.ps1'
